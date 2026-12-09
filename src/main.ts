@@ -10,6 +10,7 @@ import { fixturesScreen, tournamentSetupScreen } from './fixtures';
 import { createMatch, simulate, type Match } from './game/match';
 import { cryptoRng } from './game/flip';
 import { advance, nextUserFixture, recordResult } from './game/tournament';
+import { homeScreen } from './home';
 import { playScreen, type NewMatchSetup } from './play';
 import { currentRoute, go, setRenderer, type Route } from './router';
 import { howtoScreen, indexScreen, recordsScreen, resultScreen, settingsScreen, setupScreen } from './screens';
@@ -38,6 +39,7 @@ function render(r: Route) {
   app.className = `route-${r.name}`;
   window.scrollTo(0, 0);
   switch (r.name) {
+    case 'home': homeScreen(app); break;
     case 'index': indexScreen(app); break;
     case 'setup': setupScreen(app, r.mode); break;
     case 'settings': settingsScreen(app); break;
@@ -50,7 +52,7 @@ function render(r: Route) {
       const current: Match | null = store.current();
       if (r.setup) cleanup = playScreen(app, { setup: r.setup as NewMatchSetup });
       else if (current && !current.result) cleanup = playScreen(app, { resume: current });
-      else go({ name: 'index' }, true);
+      else go({ name: 'home' }, true);
       break;
     }
   }

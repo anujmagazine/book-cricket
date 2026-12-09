@@ -272,7 +272,10 @@ export function playScreen(app: HTMLElement, opts: { setup?: NewMatchSetup; resu
     match.bookSeed = bookSeed;
     store.saveCurrent(match);
     history.replaceState({ name: 'play', resume: true }, '', '#play');
-    desk.say(`${teamById(s.teams[battingFirst]).name} will bat first.`, 'after the toss');
+    const firstMatch = store.history().length === 0 && s.mode === 'cpu';
+    if (firstMatch && s.controllers[battingFirst] === 'human') desk.say('Your turn to bat! Tap the book. The last digit of the page is your score.', 'how to play');
+    else if (firstMatch) desk.say('The computer bats first. Watch its flips, then you chase its score.', 'how to play');
+    else desk.say(`${teamById(s.teams[battingFirst]).name} will bat first.`, 'after the toss');
     await desk.book.close();
     refresh(true);
   }

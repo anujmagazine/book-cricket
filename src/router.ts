@@ -3,6 +3,7 @@
  * notebook pages instead of closing the app.
  */
 export type Route =
+  | { name: 'home' }
   | { name: 'index' }
   | { name: 'setup'; mode: 'cpu' | 'hotseat' }
   | { name: 'play'; setup?: unknown; resume?: boolean }
@@ -28,8 +29,8 @@ export function currentRoute(): Route {
   const st = history.state as Route | null;
   if (st && typeof st === 'object' && 'name' in st) return st;
   const name = location.hash.slice(1);
-  if (['settings', 'records', 'howto', 'tsetup', 'fixtures', 'result'].includes(name)) return { name } as Route;
-  return { name: 'index' };
+  if (['index', 'settings', 'records', 'howto', 'tsetup', 'fixtures', 'result'].includes(name)) return { name } as Route;
+  return { name: 'home' };
 }
 
 window.addEventListener('popstate', () => renderer(currentRoute()));

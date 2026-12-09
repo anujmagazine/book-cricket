@@ -89,7 +89,9 @@ export function indexScreen(app: HTMLElement) {
     <nav class="ix-list" aria-label="Index">${rows.map((r, i) => `
       <button type="button" class="ix-row ${r.hot ? 'hot' : ''}" data-go="${r.go}"><span class="sno">${i + 1}.</span><span class="ct">${esc(r.text)}</span><span class="pg">${r.page || '—'}</span><span class="sg">${r.sign ?? ''}</span></button>`).join('')}
     </nav>
-    <p class="nb-foot">${esc(sideText(s.side))} · ${esc(rulesText(s))}</p>`, 'index-screen');
+    <p class="nb-foot">${esc(sideText(s.side))} · ${esc(rulesText(s))}</p>
+    <div class="nb-actions"><button type="button" class="chit small" id="home">← Front page</button></div>`, 'index-screen');
+  (app.querySelector('#home') as HTMLElement).addEventListener('click', () => go({ name: 'home' }));
 
   const nm = app.querySelector('#nm') as HTMLInputElement;
   nm.addEventListener('input', () => { const st = store.settings(); st.name = nm.value; store.saveSettings(st); });

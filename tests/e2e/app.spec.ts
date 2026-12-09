@@ -33,6 +33,18 @@ async function flipAndWait(page: Page) {
   await expect(flip).toBeEnabled({ timeout: 20000 }).catch(() => {});
 }
 
+test('front page explains the game and Play now starts a match', async ({ page }, info) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Book Cricket' })).toBeVisible();
+  await expect(page.getByText('Its last digit is your score.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Play now/ })).toBeInViewport();
+  await shot(page, '00-front-page', info.project.name);
+  await page.getByRole('button', { name: /Play now/ }).click();
+  await expect(page.getByRole('button', { name: 'Heads (even)' })).toBeVisible();
+});
+
 test('desk view, mid-flip riffle and the scorebook after an over', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -165,9 +177,8 @@ test('works fully offline after the first visit', async ({ page, context }) => {
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'INDEX' })).toBeVisible();
-  await page.getByRole('button', { name: /Play vs Computer/ }).click();
-  await page.getByRole('button', { name: /To the toss/ }).click();
+  await expect(page.getByRole('heading', { name: 'Book Cricket' })).toBeVisible();
+  await page.getByRole('button', { name: /Play now/ }).click();
   await expect(page.getByRole('button', { name: 'Heads (even)' })).toBeVisible();
   const fontsOk = await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px Kalam'); });
   expect(fontsOk).toBe(true);
