@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup A · Last Bench Classic</title>
+<link rel="stylesheet" href="mock.css">
+<script src="shared.js"></script>
+</head>
+<body>
+<main class="phone" aria-label="Mockup A: a warm wooden desk seen from above, closed textbook ready to flip">
+<svg viewBox="0 0 400 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desk with textbook, scorebook, pen, pencil, geometry box and eraser. Score 42 for 3 after 3.4 overs.">
+<defs>
+  <filter id="wood" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.16" numOctaves="4" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .04  2.8 0 0 0 -1.15" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.05" numOctaves="2" seed="11" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 .93  0 0 0 0 .74  0 0 0 0 .5  1.5 0 0 0 -.62" result="hl"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hl"/><feMergeNode in="g"/></feMerge>
+  </filter>
+  <filter id="tex" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .07  0.8 0 0 0 -.34" result="s"/>
+    <feComposite in="s" in2="SourceGraphic" operator="in" result="sc"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sc"/></feMerge>
+  </filter>
+  <filter id="crumple" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" seed="21" result="n"/>
+    <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="2.2" result="l"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting>
+    <feComposite in="l" in2="SourceGraphic" operator="in" result="lc"/>
+    <feBlend in="SourceGraphic" in2="lc" mode="multiply"/>
+  </filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dx="4" dy="7"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softshadow" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="2" dy="3"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="blot" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="2" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="inkbleed"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="1" seed="5" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="0.9"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  1.4 0 0 0 -.56"/>
+  </filter>
+  <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="1.3" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+    <stop offset="52%" stop-color="#1a0c04" stop-opacity="0"/><stop offset="100%" stop-color="#1a0c04" stop-opacity=".62"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1.1" fill="#000" opacity=".38"/></pattern>
+  <pattern id="rule" width="10" height="16" patternUnits="userSpaceOnUse" y="2"><rect y="15.3" width="10" height=".7" fill="#7aa2d4" opacity=".85"/></pattern>
+</defs>
+
+<!-- DESK -->
+<rect width="400" height="820" fill="#9c6a40" filter="url(#wood)"/>
+<path d="M0 296H400M0 598H400" stroke="#3b220f" stroke-width="2.2" opacity=".75"/>
+<path d="M0 298.4H400M0 600.4H400" stroke="#d6a676" stroke-width=".7" opacity=".45"/>
+<g data-scratches data-seed="11" data-n="70" data-w="400" data-h="820"></g>
+
+<!-- ink stains -->
+<g filter="url(#blot)" opacity=".62">
+  <circle cx="44" cy="312" r="13" fill="#1d2c78"/><circle cx="63" cy="324" r="3" fill="#1d2c78"/><circle cx="30" cy="334" r="2" fill="#1d2c78"/>
+  <ellipse cx="368" cy="572" rx="16" ry="9" fill="#1b2660"/><circle cx="350" cy="590" r="2.5" fill="#1b2660"/>
+</g>
+<!-- carved heart + initials, compass-point scratched -->
+<g transform="translate(336 680) rotate(-8)" fill="none" stroke-linecap="round">
+  <g stroke="#2e1708" stroke-width="1.7" opacity=".85">
+    <path d="M14 8 C14 0 26 -2 26 7 C26 -2 38 0 38 8 C38 17 26 23 26 29 C26 23 14 17 14 8Z"/>
+    <path d="M4 26 L48 4 M44 3 L49 4 L46 8"/>
+  </g>
+  <g stroke="#e3b583" stroke-width=".7" opacity=".7" transform="translate(.9 .9)">
+    <path d="M14 8 C14 0 26 -2 26 7 C26 -2 38 0 38 8 C38 17 26 23 26 29 C26 23 14 17 14 8Z"/>
+  </g>
+  <text x="17" y="15" class="hand" font-size="7.5" fill="#2e1708" opacity=".85" stroke="none">R + S</text>
+  <text x="6" y="48" class="hand" font-size="9" fill="#2e1708" opacity=".6" stroke="none">VII-B '96</text>
+</g>
+
+<!-- GEOMETRY BOX (translucent plastic) -->
+<g transform="translate(14 96) rotate(-6)" filter="url(#softshadow)">
+  <rect width="164" height="72" rx="5" fill="#8fc1d6" fill-opacity=".5" stroke="#3e6f85" stroke-width="1.2"/>
+  <rect x="5" y="5" width="154" height="11" fill="#f4f0e3" stroke="#8a8370" stroke-width=".5"/>
+  <path d="M10 16v-4M18 16v-6M26 16v-4M34 16v-6M42 16v-4M50 16v-6M58 16v-4M66 16v-6M74 16v-4M82 16v-6M90 16v-4M98 16v-6M106 16v-4M114 16v-6M122 16v-4M130 16v-6M138 16v-4M146 16v-6M154 16v-4" stroke="#444" stroke-width=".5"/>
+  <path d="M14 66 A28 28 0 0 1 70 66 Z" fill="#f2efe4" fill-opacity=".7" stroke="#6d6b62" stroke-width=".7"/>
+  <path d="M42 66 L42 40 M42 66 L22 46 M42 66 L62 46" stroke="#8a877c" stroke-width=".35"/>
+  <path d="M78 66 L78 24 L118 66Z" fill="#f2efe4" fill-opacity=".55" stroke="#6d6b62" stroke-width=".7"/>
+  <path d="M126 24 L148 66 M126 24 L138 64" stroke="#9aa1a6" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="126" cy="24" r="3.2" fill="#c7cbce" stroke="#6b7074" stroke-width=".6"/>
+  <rect x="140" y="20" width="14" height="10" rx="1.5" fill="#c0392b" opacity=".85"/>
+  <path d="M8 8 L150 64" stroke="#fff" stroke-width="2" opacity=".25"/>
+</g>
+
+<!-- BALL PEN -->
+<g transform="translate(22 268) rotate(-20)" filter="url(#softshadow)">
+  <rect x="0" y="-4.5" width="150" height="9" rx="2" fill="#e9f0f2" fill-opacity=".6" stroke="#8fa2ab" stroke-width=".6"/>
+  <rect x="12" y="-1.1" width="118" height="2.2" fill="#2346b5" opacity=".85"/>
+  <path d="M150 -4.5 L164 -1 L164 1 L150 4.5Z" fill="#d9dfe1" stroke="#8fa2ab" stroke-width=".5"/>
+  <path d="M164 -.8 L168 0 L164 .8Z" fill="#555"/>
+  <rect x="-6" y="-5.5" width="38" height="11" rx="2.5" fill="#1f43ad"/>
+  <rect x="2" y="-8" width="28" height="3" rx="1" fill="#1a3a96"/>
+  <rect x="2" y="-3" width="148" height="1.2" fill="#fff" opacity=".45"/>
+</g>
+
+<!-- SCOREBOOK -->
+<g transform="translate(196 82) rotate(4)" filter="url(#shadow)">
+  <rect width="204" height="290" fill="#f5efdc" filter="url(#tex)"/>
+  <rect y="38" width="204" height="252" fill="url(#rule)"/>
+  <path d="M30 18V290M33 18V290" stroke="#d2554d" stroke-width=".8" opacity=".85"/>
+  <!-- spiral -->
+  <g>
+    <circle cx="12" cy="9" r="2.4" fill="#5a4530"/><circle cx="26" cy="9" r="2.4" fill="#5a4530"/><circle cx="40" cy="9" r="2.4" fill="#5a4530"/><circle cx="54" cy="9" r="2.4" fill="#5a4530"/><circle cx="68" cy="9" r="2.4" fill="#5a4530"/><circle cx="82" cy="9" r="2.4" fill="#5a4530"/><circle cx="96" cy="9" r="2.4" fill="#5a4530"/><circle cx="110" cy="9" r="2.4" fill="#5a4530"/><circle cx="124" cy="9" r="2.4" fill="#5a4530"/><circle cx="138" cy="9" r="2.4" fill="#5a4530"/><circle cx="152" cy="9" r="2.4" fill="#5a4530"/><circle cx="166" cy="9" r="2.4" fill="#5a4530"/><circle cx="180" cy="9" r="2.4" fill="#5a4530"/><circle cx="194" cy="9" r="2.4" fill="#5a4530"/>
+    <path d="M12 9c0-9 3-12 3-12M26 9c0-9 3-12 3-12M40 9c0-9 3-12 3-12M54 9c0-9 3-12 3-12M68 9c0-9 3-12 3-12M82 9c0-9 3-12 3-12M96 9c0-9 3-12 3-12M110 9c0-9 3-12 3-12M124 9c0-9 3-12 3-12M138 9c0-9 3-12 3-12M152 9c0-9 3-12 3-12M166 9c0-9 3-12 3-12M180 9c0-9 3-12 3-12M194 9c0-9 3-12 3-12" stroke="#a9adb0" stroke-width="1.6" fill="none"/>
+  </g>
+  <g class="hand" filter="url(#inkbleed)">
+    <text x="36" y="31" font-size="10.5" class="ink">B.B. Blasters v Tiffin Titans</text>
+    <text x="198" y="48" font-size="7.5" class="ink" text-anchor="end">14-8-96</text>
+    <text x="36" y="48" font-size="8" class="graphite">5 overs · right page</text>
+    <g font-size="11.5" class="ink">
+      <text x="14" y="65">1</text><text x="38" y="65" letter-spacing="3.5">1 3 • 5 <tspan class="red">W</tspan> 1</text><text x="196" y="65" text-anchor="end">10</text>
+      <text x="14" y="81">2</text><text x="38" y="81" letter-spacing="3.5">5 1 3 3 • 5</text><text x="196" y="81" text-anchor="end">17</text>
+      <text x="14" y="97">3</text><text x="38" y="97" letter-spacing="3.5">3 <tspan class="red">W</tspan> 5 1 • 3</text><text x="196" y="97" text-anchor="end">12</text>
+      <text x="14" y="113">4</text><text x="38" y="113" letter-spacing="3.5">3 • <tspan class="red">W</tspan> •</text>
+    </g>
+    <path d="M140 53v62" stroke="#22409a" stroke-width=".6" opacity=".5"/>
+    <g data-tally data-x="40" data-y="120" data-n="22" data-h="12"></g>
+    <text x="150" y="131" font-size="9" class="ink">22 balls</text>
+    <text x="36" y="161" font-size="11" class="ink">Pappu</text><path d="M34 157 q16 -2 34 1" stroke="#b3261e" stroke-width="1.3" fill="none"/><text x="196" y="161" font-size="11" class="ink" text-anchor="end">11</text>
+    <text x="36" y="177" font-size="11" class="ink">Chintu</text><path d="M34 173 q18 2 38 -1" stroke="#b3261e" stroke-width="1.3" fill="none"/><text x="196" y="177" font-size="11" class="ink" text-anchor="end">15</text>
+    <text x="36" y="193" font-size="11" class="ink">Golu</text><path d="M34 189 q12 -1 26 1" stroke="#b3261e" stroke-width="1.3" fill="none"/><text x="196" y="193" font-size="11" class="ink" text-anchor="end">9</text>
+    <text x="36" y="209" font-size="11" class="ink">Bunty</text><text x="196" y="209" font-size="11" class="ink" text-anchor="end">7*</text>
+    <text x="36" y="232" font-size="14" class="ink">Total  42/3</text><text x="196" y="232" font-size="10" class="ink" text-anchor="end">(3.4 ov)</text>
+    <path d="M36 236 q50 2 100 -1 M38 239.5 q48 1 96 0" stroke="#22409a" stroke-width=".9" fill="none"/>
+  </g>
+</g>
+
+<!-- TEXTBOOK (closed, brown paper cover) -->
+<g transform="translate(74 334) rotate(-3)" filter="url(#shadow)">
+  <rect x="3" y="3" width="250" height="328" fill="#ece0c2"/>
+  <path d="M246 8V329M248.5 8V329M251 8V329M8 325.5H250M8 328H250" stroke="#c8b78f" stroke-width=".5"/>
+  <rect width="246" height="324" fill="#b3834f" filter="url(#crumple)"/>
+  <rect width="15" height="324" fill="#7a5229" opacity=".35"/>
+  <path d="M15 0V324" stroke="#5e3d1d" stroke-width=".8" opacity=".6"/>
+  <path d="M15 1.5H244.5V322.5H15" stroke="#e2bd8a" stroke-width=".8" fill="none" opacity=".5"/>
+  <path d="M40 300 L120 260 M150 40 L230 120 M60 200 l40 -12" stroke="#7d5530" stroke-width=".6" opacity=".35"/>
+  <!-- cellotape -->
+  <rect x="200" y="-8" width="22" height="46" fill="#f2e7b4" opacity=".45" transform="rotate(38 211 15)"/>
+  <!-- label -->
+  <g transform="translate(48 36) rotate(-1.6)">
+    <rect width="156" height="108" fill="#fbf8ee"/>
+    <rect x="4" y="4" width="148" height="100" fill="none" stroke="#2e57a6" stroke-width="1.3"/>
+    <rect x="7" y="7" width="142" height="94" fill="none" stroke="#2e57a6" stroke-width=".5"/>
+    <g class="serif" font-size="7" fill="#2e57a6" letter-spacing=".5">
+      <text x="14" y="30">NAME</text><text x="14" y="52">CLASS</text><text x="14" y="74">SUBJECT</text><text x="14" y="94">ROLL No.</text>
+    </g>
+    <path d="M52 32H142M52 54H142M58 76H142M58 96H142" stroke="#2e57a6" stroke-width=".5" stroke-dasharray="1 1.5"/>
+    <g class="hand" font-size="15" filter="url(#inkbleed)">
+      <text x="56" y="29" class="ink">Bunty Sharma</text>
+      <text x="56" y="51" class="ink">VII - B</text>
+      <text x="62" y="73" class="ink" font-size="13.5">Gen. Science</text>
+      <text x="62" y="94" class="ink">23</text>
+    </g>
+  </g>
+  <!-- cover doodles -->
+  <g fill="none" stroke="#22409a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#inkbleed)">
+    <path d="M40 186 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z"/>
+    <path d="M210 176 l3 6 7 1 -5 4 2 7 -6 -4 -6 4 2 -7 -5 -4 7 -1z"/>
+    <path d="M196 264 l2.5 5 5.5 .6 -4 3.4 1.2 5.4 -5 -3 -5 3 1.2 -5.4 -4 -3.4 5.5 -.6z"/>
+    <!-- bat and ball -->
+    <g transform="translate(62 282) rotate(-52)"><path d="M0 -6 H34 Q38 -6 38 0 Q38 6 34 6 H0 Q-3 0 0 -6Z"/><path d="M38 -2.2 H54 V2.2 H38 M42 -2.2 V2.2 M46 -2.2 V2.2 M50 -2.2 V2.2"/><path d="M6 -2 H30"/></g>
+    <circle cx="112" cy="272" r="5"/><path d="M108 268 q4 4 8 8"/>
+  </g>
+  <text x="84" y="228" class="hand" font-size="26" fill="#22409a" opacity=".8" filter="url(#inkbleed)" transform="rotate(-4 120 220)">SCIENCE</text>
+  <text x="148" y="300" class="hand" font-size="11" fill="#22409a" opacity=".75">6 6 6 !!</text>
+</g>
+
+<!-- ERASER -->
+<g transform="translate(330 646) rotate(22)" filter="url(#softshadow)">
+  <rect width="36" height="20" rx="3" fill="#f3eee3"/>
+  <rect x="20" width="16" height="20" rx="3" fill="#6f8fbf"/>
+  <rect x="20" width="4" height="20" fill="#6f8fbf"/>
+  <path d="M3 4 q4 2 8 0 M5 14 q5 -2 9 1" stroke="#9b958a" stroke-width=".8" fill="none" opacity=".6"/>
+</g>
+
+<!-- COMMENTARY CHIT -->
+<g transform="translate(30 684) rotate(-1.4)" filter="url(#softshadow)">
+  <path d="M0 2 L6 0 L14 2 L22 0 L40 1 L300 0 L306 3 L304 12 L307 22 L304 34 L306 44 L8 46 L2 44 L4 30 L0 20 L3 10Z" fill="#f4ecd4" filter="url(#tex)"/>
+  <text x="12" y="16" class="hand graphite" font-size="8.5">ball 3.4 · page 217</text>
+  <text x="12" y="35" class="hand ink" font-size="14.5" filter="url(#inkbleed)">Out! Caught at the boundary wall, sir.</text>
+</g>
+
+<!-- FLIP CHIT -->
+<g transform="translate(124 748) rotate(1.6)" filter="url(#softshadow)">
+  <rect width="152" height="48" fill="#fffcf1"/>
+  <rect x="-10" y="-5" width="24" height="14" fill="#f0e4ae" opacity=".55" transform="rotate(-30 2 2)"/>
+  <rect x="140" y="36" width="24" height="14" fill="#f0e4ae" opacity=".55" transform="rotate(-30 152 43)"/>
+  <text x="76" y="25" class="hand red" font-size="20" text-anchor="middle" filter="url(#inkbleed)">Flip the book</text>
+  <text x="76" y="40" class="hand graphite" font-size="9" text-anchor="middle">or swipe up on it ↑</text>
+</g>
+
+<!-- PENCIL STUB -->
+<g transform="translate(16 790) rotate(-14)" filter="url(#softshadow)">
+  <path d="M0 0 l-2 2 1 2 -1 2 2 3 L60 9 V0Z" fill="#8b1c1c"/>
+  <rect x="0" y="3" width="60" height="3" fill="#1d1a18"/>
+  <path d="M0 0 l-2 2 1 2 -1 2 2 3" fill="none" stroke="#e1c18f" stroke-width="1.2"/>
+  <path d="M60 0 L78 4.5 L60 9Z" fill="#e4c08b"/>
+  <path d="M73 3.3 L78 4.5 L73 5.7Z" fill="#3a3734"/>
+</g>
+
+<!-- TV SCOREBOARD STRIP -->
+<g transform="translate(8 8)">
+  <rect width="384" height="60" rx="4" fill="#0b1652" stroke="#05091f" stroke-width="2"/>
+  <rect x="3" y="3" width="378" height="54" rx="3" fill="none" stroke="#2c3d8f" stroke-width=".8"/>
+  <text x="14" y="25" class="tv" font-size="13" fill="#f1efe2">B.B. BLASTERS</text>
+  <text x="14" y="44" class="tv" font-size="9.5" fill="#9fb0ef">v TIFFIN TITANS</text>
+  <g data-seg data-x="168" data-y="11" data-h="36" data-text="42/3" filter="url(#glow)"></g>
+  <text x="292" y="22" class="tv" font-size="8" fill="#9fb0ef">OVERS</text>
+  <g data-seg data-x="292" data-y="27" data-h="20" data-text="3.4" filter="url(#glow)"></g>
+  <text x="348" y="22" class="tv" font-size="8" fill="#9fb0ef">RR</text>
+  <text x="348" y="44" class="tv" font-size="13" fill="#ffd21a">11.4</text>
+  <rect width="384" height="60" rx="4" fill="url(#scan)"/>
+  <path d="M6 6 Q192 -2 378 6 L378 18 Q192 12 6 18Z" fill="#fff" opacity=".05"/>
+</g>
+
+<!-- photocopy grain + vignette -->
+<rect width="400" height="820" fill="#fff" filter="url(#grain)" opacity=".35" style="mix-blend-mode:multiply"/>
+<rect width="400" height="820" fill="url(#vig)"/>
+</svg>
+</main>
+</body>
+</html>

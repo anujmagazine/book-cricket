@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup C · Afternoon Window Light</title>
+<link rel="stylesheet" href="mock.css">
+<script src="shared.js"></script>
+</head>
+<body>
+<main class="phone" aria-label="Mockup C: dark teak desk in slanting afternoon sun through a window grill, textbook open on pages 212 and 213">
+<svg viewBox="0 0 400 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open textbook, right page 213 counts: 3 runs. Score 42 for 3 after 3.4 overs.">
+<defs>
+  <filter id="woodC" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.11" numOctaves="5" seed="14" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  3.2 0 0 0 -1.3" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.002 0.03" numOctaves="2" seed="3" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 .75  0 0 0 0 .48  0 0 0 0 .26  1.6 0 0 0 -.7" result="hl"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hl"/><feMergeNode in="g"/></feMerge>
+  </filter>
+  <filter id="tex" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  .8 0 0 0 -.34" result="s"/>
+    <feComposite in="s" in2="SourceGraphic" operator="in" result="sc"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sc"/></feMerge>
+  </filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="-6" dy="8"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-20%" y="-50%" width="140%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dx="-3" dy="4"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="sunblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="inkbleed"><feTurbulence type="fractalNoise" baseFrequency=".5" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale=".9"/></filter>
+  <filter id="blot" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="6" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="16"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  1.4 0 0 0 -.56"/>
+  </filter>
+  <filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="1.4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="vig" cx="60%" cy="40%" r="78%">
+    <stop offset="45%" stop-color="#120802" stop-opacity="0"/><stop offset="100%" stop-color="#120802" stop-opacity=".75"/>
+  </radialGradient>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1.1" fill="#000" opacity=".4"/></pattern>
+  <pattern id="rule" width="10" height="15" patternUnits="userSpaceOnUse"><rect y="14.3" width="10" height=".7" fill="#7aa2d4" opacity=".8"/></pattern>
+  <clipPath id="tvclip"><rect width="384" height="62" rx="10"/></clipPath>
+</defs>
+
+<!-- DESK: dark varnished teak -->
+<rect width="400" height="820" fill="#6b4224" filter="url(#woodC)"/>
+<path d="M0 250H400M0 560H400" stroke="#1f0f05" stroke-width="2.4" opacity=".8"/>
+<g data-scratches data-seed="23" data-n="60" data-w="400" data-h="820" data-light="#d9a46e"></g>
+<g filter="url(#blot)" opacity=".7"><circle cx="356" cy="610" r="15" fill="#141c52"/><circle cx="330" cy="630" r="3" fill="#141c52"/></g>
+<!-- carved -->
+<g transform="translate(214 650) rotate(-6)" class="hand" font-size="15">
+  <text fill="#1c0d04" opacity=".8">VIII-B ROCKS</text>
+  <text x=".8" y=".8" fill="#c98f5a" opacity=".35">VIII-B ROCKS</text>
+  <path d="M120 -12 C120 -20 132 -22 132 -13 C132 -22 144 -20 144 -12 C144 -3 132 3 132 9 C132 3 120 -3 120 -12Z" fill="none" stroke="#1c0d04" stroke-width="1.6" opacity=".8"/>
+</g>
+
+<!-- STEEL TIFFIN LID, peeking top-left -->
+<g transform="translate(36 110)" filter="url(#soft)">
+  <circle r="74" fill="#a7aaa8"/><circle r="68" fill="#bfc2bf"/><circle r="56" fill="#b2b5b2"/><circle r="40" fill="#c8cbc7"/>
+  <circle r="74" fill="none" stroke="#6d706e" stroke-width="1.2"/>
+  <path d="M-50 -30 A60 60 0 0 1 20 -58" stroke="#fff" stroke-width="3" opacity=".45" fill="none"/>
+  <text x="-6" y="34" class="hand" font-size="9" fill="#4d4f4d" opacity=".7" transform="rotate(-20)">P.K.</text>
+</g>
+
+<!-- GEOMETRY BOX -->
+<g transform="translate(118 160) rotate(9)" filter="url(#soft)">
+  <rect width="150" height="62" rx="5" fill="#d84c3c" fill-opacity=".55" stroke="#7d2219" stroke-width="1.2"/>
+  <rect x="5" y="5" width="140" height="10" fill="#f3efe2" stroke="#8a8370" stroke-width=".5"/>
+  <path d="M14 56 A24 24 0 0 1 62 56Z" fill="#f2efe4" fill-opacity=".75" stroke="#6d6b62" stroke-width=".7"/>
+  <path d="M70 56V22L104 56Z" fill="#f2efe4" fill-opacity=".6" stroke="#6d6b62" stroke-width=".7"/>
+  <path d="M116 20 L136 56 M116 20 L126 55" stroke="#9aa1a6" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M6 6 L140 54" stroke="#fff" stroke-width="2" opacity=".25"/>
+</g>
+
+<!-- SCOREBOOK, right, partly off the desk edge -->
+<g transform="translate(232 82) rotate(8)" filter="url(#shadow)">
+  <rect width="186" height="196" fill="#f4eedb" filter="url(#tex)"/>
+  <rect y="30" width="186" height="166" fill="url(#rule)"/>
+  <path d="M26 14V196" stroke="#d2554d" stroke-width=".9"/>
+  <g stroke="#a9adb0" stroke-width="1.6" fill="none">
+    <path d="M10 8c0-9 3-12 3-12M24 8c0-9 3-12 3-12M38 8c0-9 3-12 3-12M52 8c0-9 3-12 3-12M66 8c0-9 3-12 3-12M80 8c0-9 3-12 3-12M94 8c0-9 3-12 3-12M108 8c0-9 3-12 3-12M122 8c0-9 3-12 3-12M136 8c0-9 3-12 3-12M150 8c0-9 3-12 3-12M164 8c0-9 3-12 3-12M178 8c0-9 3-12 3-12"/>
+  </g>
+  <g class="hand" filter="url(#inkbleed)">
+    <text x="32" y="26" font-size="10" class="ink">Tiffin Titans — batting</text>
+    <g font-size="11" class="ink">
+      <text x="10" y="42">1</text><text x="32" y="42" letter-spacing="3.5">1 3 • 5 <tspan class="red">W</tspan> 1</text><text x="180" y="42" text-anchor="end">10</text>
+      <text x="10" y="57">2</text><text x="32" y="57" letter-spacing="3.5">5 1 3 3 • 5</text><text x="180" y="57" text-anchor="end">17</text>
+      <text x="10" y="72">3</text><text x="32" y="72" letter-spacing="3.5">3 <tspan class="red">W</tspan> 5 1 • 3</text><text x="180" y="72" text-anchor="end">12</text>
+      <text x="10" y="87">4</text><text x="32" y="87" letter-spacing="3.5">3 • <tspan class="red">W</tspan> •</text>
+    </g>
+    <!-- the newest ball, ink still "being written" -->
+    <path d="M100 80 q4 -6 7 -1 q-1 3 -4 3 q5 0 4 4 q-2 4 -7 1" stroke="#22409a" stroke-width="1.2" fill="none" stroke-dasharray="40" stroke-dashoffset="9"/>
+    <g data-tally data-x="34" data-y="94" data-n="23" data-h="11"></g>
+    <text x="34" y="132" font-size="11" class="ink">Pinky</text><path d="M32 128 q16 -2 32 1" stroke="#b3261e" stroke-width="1.3" fill="none"/>
+    <text x="34" y="147" font-size="11" class="ink">Sonu</text><path d="M32 143 q14 2 30 -1" stroke="#b3261e" stroke-width="1.3" fill="none"/>
+    <text x="34" y="162" font-size="11" class="ink">Monu</text><path d="M32 158 q14 -1 32 1" stroke="#b3261e" stroke-width="1.3" fill="none"/>
+    <text x="34" y="177" font-size="11" class="ink">Tinku  10*</text>
+    <text x="34" y="192" font-size="13" class="ink">45/3 (3.5)</text>
+  </g>
+</g>
+
+<!-- PENCIL -->
+<g transform="translate(250 716) rotate(-24)" filter="url(#soft)">
+  <path d="M0 0 l-2 2 1 2 -1 2 2 3 L84 9 V0Z" fill="#8b1c1c"/><rect y="3" width="84" height="3" fill="#1d1a18"/>
+  <path d="M84 0 L102 4.5 L84 9Z" fill="#e4c08b"/><path d="M97 3.3 L102 4.5 L97 5.7Z" fill="#3a3734"/>
+</g>
+
+<!-- OPEN BOOK, big, centre -->
+<g transform="translate(12 300) rotate(-2.5)" filter="url(#shadow)">
+  <!-- page block under -->
+  <path d="M2 10 Q92 2 186 12 Q280 2 374 10 L374 262 Q280 256 186 266 Q92 256 2 262Z" fill="#d8c9a4"/>
+  <!-- left page -->
+  <path d="M0 6 Q92 -2 186 10 L186 260 Q92 250 0 258Z" fill="#f1e7cc" filter="url(#tex)"/>
+  <!-- right page -->
+  <path d="M186 10 Q280 -2 372 6 L372 258 Q280 250 186 260Z" fill="#f4ebd2" filter="url(#tex)"/>
+  <!-- gutter shade via stacked translucent strips (no gradient) -->
+  <g fill="#5c4422"><rect x="178" y="8" width="8" height="252" opacity=".10"/><rect x="182" y="8" width="4" height="252" opacity=".12"/><rect x="186" y="8" width="4" height="252" opacity=".12"/><rect x="186" y="8" width="9" height="252" opacity=".07"/></g>
+  <path d="M186 10V260" stroke="#7a6640" stroke-width=".8"/>
+  <!-- left page content -->
+  <text x="18" y="30" class="serif" font-size="6.5" fill="#6d6249" letter-spacing="1.4">HISTORY · CLASS VII</text>
+  <text x="18" y="50" class="serif" font-size="12" font-weight="bold" fill="#3a3122">11. Rivers and Early Towns</text>
+  <g data-text-block data-seed="31" data-x="18" data-y="62" data-w="150" data-lines="12" data-color="#7c735f"></g>
+  <g transform="translate(26 146)" stroke="#5a5141" fill="none" stroke-width=".8">
+    <rect width="134" height="52" stroke-width=".5"/>
+    <path d="M6 40 Q30 10 60 30 T126 14" stroke-width="1.6"/>
+    <circle cx="40" cy="22" r="2" fill="#5a5141"/><circle cx="92" cy="28" r="2" fill="#5a5141"/>
+    <path d="M10 8h10M10 12h6" stroke-width=".5"/>
+  </g>
+  <text x="93" y="208" class="serif" font-size="6" fill="#3a3122" text-anchor="middle" font-style="italic">Map 11.2  Towns along the river</text>
+  <g data-text-block data-seed="37" data-x="18" data-y="216" data-w="150" data-lines="4" data-color="#7c735f"></g>
+  <text x="18" y="250" class="serif" font-size="9" fill="#3a3122">212</text>
+  <!-- right page content -->
+  <g data-text-block data-seed="41" data-x="200" data-y="26" data-w="156" data-lines="10" data-color="#7c735f"></g>
+  <text x="200" y="104" class="serif" font-size="9" font-weight="bold" fill="#3a3122">Let us recall</text>
+  <g data-text-block data-seed="43" data-x="200" data-y="112" data-w="156" data-lines="17" data-color="#7c735f"></g>
+  <!-- margin scribbles -->
+  <g class="hand" fill="#22409a" opacity=".85">
+    <text x="300" y="98" font-size="9" transform="rotate(-6 300 98)">ask Sir — exam?</text>
+  </g>
+  <path d="M196 140 l-6 0 l0 30 l6 0" stroke="#22409a" fill="none" stroke-width="1" opacity=".8"/>
+  <text x="352" y="250" class="serif" font-size="9.5" fill="#3a3122" text-anchor="end">213</text>
+  <!-- pencil tick: the counted page -->
+  <path d="M322 252 l4 4 l8 -10" stroke="#4d4a44" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <!-- sunlight on book -->
+</g>
+
+<!-- ERASER near book -->
+<g transform="translate(300 590) rotate(-12)" filter="url(#soft)">
+  <rect width="38" height="20" rx="3" fill="#f0a9a0"/><rect x="22" width="16" height="20" rx="3" fill="#f3eee3"/>
+</g>
+
+<!-- PEN, across lower desk -->
+<g transform="translate(210 790) rotate(-14)" filter="url(#soft)">
+  <rect x="0" y="-4.5" width="150" height="9" rx="2" fill="#e9f0f2" fill-opacity=".6" stroke="#8fa2ab" stroke-width=".6"/>
+  <rect x="12" y="-1.1" width="118" height="2.2" fill="#2346b5" opacity=".85"/>
+  <path d="M150 -4.5 L164 -1 L164 1 L150 4.5Z" fill="#d9dfe1"/>
+  <rect x="-6" y="-5.5" width="38" height="11" rx="2.5" fill="#1f43ad"/>
+</g>
+
+<!-- COMMENTARY CHIT -->
+<g transform="translate(22 590) rotate(-1.8)" filter="url(#soft)">
+  <rect width="264" height="52" fill="#f6efda" filter="url(#tex)"/>
+  <text x="10" y="18" class="hand graphite" font-size="8.5">ball 3.5 · page 213 (right)</text>
+  <text x="10" y="40" class="hand ink" font-size="15" filter="url(#inkbleed)">Three runs. Good running, Tinku!</text>
+</g>
+
+<!-- FLIP CHIT -->
+<g transform="translate(40 656) rotate(-3)" filter="url(#soft)">
+  <rect width="150" height="46" fill="#fff8d9"/>
+  <rect x="58" y="-7" width="34" height="13" fill="#efe3b0" opacity=".6"/>
+  <text x="75" y="28" class="hand red" font-size="19" text-anchor="middle">Flip again ↑</text>
+  <text x="75" y="40" class="hand graphite" font-size="8" text-anchor="middle">8 balls left · need 43</text>
+</g>
+
+<!-- SUNLIGHT through window grill (screen-ish warm patch + bar shadows) -->
+<g filter="url(#sunblur)" style="mix-blend-mode:soft-light">
+  <path d="M140 -20 L460 -20 L460 520 L-40 820 L-40 560Z" fill="#ffd98a" opacity=".85"/>
+</g>
+<g filter="url(#sunblur)" opacity=".38" fill="#1a0b02">
+  <path d="M200 -20 L214 -20 L-40 700 L-40 660Z"/>
+  <path d="M290 -20 L304 -20 L40 820 L20 820Z"/>
+  <path d="M380 -20 L394 -20 L150 820 L130 820Z"/>
+</g>
+
+<!-- CRT TV strip with bezel -->
+<g transform="translate(8 8)">
+  <rect x="-2" y="-2" width="388" height="66" rx="12" fill="#2b2723"/>
+  <g clip-path="url(#tvclip)">
+    <rect width="384" height="62" rx="10" fill="#0a1450"/>
+    <text x="16" y="26" class="tv" font-size="13" fill="#f1efe2">TIFFIN TITANS</text>
+    <text x="16" y="46" class="tv" font-size="9.5" fill="#9fb0ef">v BACK BENCH BLASTERS</text>
+    <g data-seg data-x="172" data-y="12" data-h="36" data-text="45/3" filter="url(#glow)"></g>
+    <text x="294" y="23" class="tv" font-size="8" fill="#9fb0ef">OVERS</text>
+    <g data-seg data-x="294" data-y="28" data-h="20" data-text="3.5" filter="url(#glow)"></g>
+    <text x="346" y="23" class="tv" font-size="8" fill="#9fb0ef">NEED</text>
+    <text x="346" y="45" class="tv" font-size="13" fill="#ffd21a">43</text>
+    <rect width="384" height="62" fill="url(#scan)"/>
+    <rect x="1" y="1" width="382" height="60" rx="10" fill="none" stroke="#7d8fe0" stroke-width="4" opacity=".14"/>
+    <ellipse cx="110" cy="6" rx="150" ry="14" fill="#fff" opacity=".07"/>
+  </g>
+</g>
+
+<rect width="400" height="820" fill="#fff" filter="url(#grain)" opacity=".3" style="mix-blend-mode:multiply"/>
+<rect width="400" height="820" fill="url(#vig)"/>
+</svg>
+</main>
+</body>
+</html>

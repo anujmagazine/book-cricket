@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; background: #17110c; }
+body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.phone { height: 100vh; max-width: 100vw; aspect-ratio: 400 / 820; }
+.phone svg { width: 100%; height: 100%; display: block; }
+.hand { font-family: 'Ink Free', 'Segoe Print', 'Bradley Hand', cursive; }
+.serif { font-family: Georgia, 'Times New Roman', serif; }
+.tv { font-family: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: .08em; }
+.ink { fill: #22409a; }
+.red { fill: #b3261e; }
+.graphite { fill: #55524c; }

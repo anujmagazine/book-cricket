@@ -1,0 +1,6 @@
+{
+  "appId": "com.lastbench.bookcricket",
+  "appName": "Book Cricket",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#6b4426" }
+}
