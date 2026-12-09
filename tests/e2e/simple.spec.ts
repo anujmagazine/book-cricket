@@ -47,7 +47,7 @@ test('a whole game: front page, your innings, computer innings, result', async (
   let shotTaken = false;
   for (let i = 0; i < 300; i++) {
     if (await page.getByRole('button', { name: /Computer's turn/ }).isVisible()) break;
-    if (await flip.isEnabled()) {
+    if ((await flip.count()) > 0 && await flip.isEnabled()) {
       await flip.click();
       await expect(page.locator('#read')).toContainText('Page', { timeout: 5000 });
       if (!shotTaken && (await page.locator('#strip .sg-b').count()) >= 3) {
@@ -88,7 +88,7 @@ test('skip to result finishes the computer innings at once', async ({ page }) =>
   await page.getByRole('button', { name: /Play/ }).click();
   const flip = page.getByRole('button', { name: 'Flip', exact: true });
   for (const until = Date.now() + 200_000; Date.now() < until && !(await page.getByRole('button', { name: /Computer's turn/ }).isVisible());) {
-    if (await flip.isEnabled()) await flip.click();
+    if ((await flip.count()) > 0 && await flip.isEnabled()) await flip.click();
     await page.waitForTimeout(100);
   }
   await page.getByRole('button', { name: /Computer's turn/ }).click();
@@ -115,4 +115,55 @@ test('works offline after the first visit', async ({ page, context }) => {
   await page.getByRole('button', { name: /Play/ }).click();
   await page.getByRole('button', { name: 'Flip', exact: true }).click();
   await expect(page.locator('#read')).toContainText('Page', { timeout: 5000 });
+});
+
+// The whole game must fit on one screen: no scrolling to find Flip, Computer's turn or Play again.
+for (const [w, h] of [[1547, 830], [1280, 720], [1366, 650], [1024, 600], [360, 640], [412, 915]]) {
+  test(`buttons stay on screen at ${w}x${h}`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'desktop', 'window sizes are set explicitly');
+    test.setTimeout(240_000);
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 });
+    const page = await ctx.newPage();
+    await fresh(page);
+    await page.getByRole('button', { name: /Play/ }).click();
+    const flip = page.getByRole('button', { name: 'Flip', exact: true });
+    await expect(flip).toBeInViewport({ ratio: 1 });
+    const next = page.getByRole('button', { name: /Computer's turn/ });
+    for (const until = Date.now() + 200_000; Date.now() < until && !(await next.isVisible());) {
+      if ((await flip.count()) > 0 && await flip.isEnabled()) { await expect(flip).toBeInViewport({ ratio: 1 }); await flip.click(); }
+      await page.waitForTimeout(100);
+    }
+    await expect(next).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: `shots/fit-${w}x${h}-out.png` });
+    await next.click();
+    await page.getByRole('button', { name: 'Skip to result' }).click();
+    const again = page.getByRole('button', { name: 'Play again' });
+    await expect(again).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true);
+    await page.screenshot({ path: `shots/fit-${w}x${h}-result.png` });
+    await ctx.close();
+  });
+}
+
+test('a fifty gets the stadium treatment, and so does getting out', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  await fresh(page);
+  await page.evaluate(() => { (window as unknown as { __bcDigits: number[] }).__bcDigits = [6, 6, 6, 6, 6, 6, 6, 6, 6, 0]; });
+  await page.getByRole('button', { name: /Play/ }).click();
+  const flip = page.getByRole('button', { name: 'Flip', exact: true });
+  for (let i = 0; i < 9; i++) { await expect(flip).toBeEnabled({ timeout: 10_000 }); await flip.click(); await expect(page.locator('#n-you')).toHaveText(String((i + 1) * 6)); }
+  const card = page.locator('.sg-cele-card');
+  await expect(card).toContainText('FIFTY!');
+  await expect(card).toContainText("You've reached 50");
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `shots/${info.project.name}-simple-8-fifty.png` });
+  await card.click();
+  await expect(card).toBeHidden();
+  await expect(flip).toBeEnabled();
+  await flip.click();
+  await expect(card).toContainText('OUT!');
+  await expect(card).toContainText('You scored 54');
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `shots/${info.project.name}-simple-9-out.png` });
+  await expect(page.getByRole('button', { name: /Computer's turn/ })).toBeInViewport({ timeout: 5000 });
 });

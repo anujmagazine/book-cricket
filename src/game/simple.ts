@@ -39,3 +39,9 @@ export function resultText(you: number, computer: number): { headline: string; y
   if (computer > you) return { headline: 'The computer wins this time.', youWon: false };
   return { headline: "It's a tie!", youWon: null };
 }
+
+/** The milestone (50, 100, 150 ...) crossed by going from before to after runs, if any. */
+export function milestone(before: number, after: number): number | null {
+  const m = Math.floor(after / 50) * 50;
+  return m >= 50 && m > before ? m : null;
+}

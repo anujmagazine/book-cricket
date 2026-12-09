@@ -145,3 +145,71 @@ export function softDing() {
   const t = c.currentTime + 0.01;
   tone(c, t, 880, 0.4, 0.06); tone(c, t, 1320, 0.3, 0.03);
 }
+
+/* ---- stadium sounds (simple game) ---- */
+
+/** Many hands clapping: short random noise bursts. */
+function claps(c: AudioContext, t0: number, seconds: number, perSec: number, gain: number) {
+  for (let t = 0; t < seconds; t += 1 / perSec) {
+    const fade = 1 - t / seconds;
+    noise(c, t0 + t + Math.random() * 0.04, 0.03 + Math.random() * 0.02,
+      { type: 'bandpass', freq: 1200 + Math.random() * 1600, q: 1.2, gain: gain * (0.5 + Math.random() * 0.5) * fade + 0.0002 });
+  }
+}
+
+/** A dhol beat: low thumps with a slap on top. */
+function dhol(c: AudioContext, t0: number, beats: number[]) {
+  for (const b of beats) {
+    tone(c, t0 + b, 95, 0.28, 0.3, 'sine', 60);
+    noise(c, t0 + b, 0.05, { type: 'bandpass', freq: 700, q: 1.4, gain: 0.08 });
+  }
+}
+
+/** Stadium horn toots ("paa-paa-paaa"). */
+function horn(c: AudioContext, t0: number, notes: [number, number, number][]) {
+  for (const [dt, f, d] of notes) {
+    const o = c.createOscillator();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t0 + dt);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t0 + dt);
+    g.gain.exponentialRampToValueAtTime(0.05, t0 + dt + 0.03);
+    g.gain.setValueAtTime(0.05, t0 + dt + d - 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + d);
+    o.connect(lp).connect(g).connect(master!);
+    o.start(t0 + dt); o.stop(t0 + dt + d + 0.05);
+  }
+}
+
+/** Two-finger whistle from the stands. */
+function whistle(c: AudioContext, t: number) {
+  tone(c, t, 2300, 0.18, 0.03, 'sine', 3100);
+  tone(c, t + 0.22, 3100, 0.35, 0.03, 'sine', 2500);
+}
+
+/** The full stadium for a 50 or a 100: roar, claps, dhol, horns and whistles. */
+export function stadiumRoar(big = false) {
+  const c = ready(); if (!c) return;
+  const t = c.currentTime + 0.05;
+  const len = big ? 3.6 : 2.6;
+  noise(c, t, len, { type: 'bandpass', freq: 600, freqEnd: 1100, q: 0.5, gain: 0.12, attack: 0.25 });
+  noise(c, t + 0.15, len - 0.3, { type: 'bandpass', freq: 1500, freqEnd: 2200, q: 0.9, gain: 0.05, attack: 0.3 });
+  claps(c, t + 0.3, len - 0.4, big ? 34 : 26, 0.06);
+  dhol(c, t + 0.2, big ? [0, 0.25, 0.5, 0.62, 0.75, 1, 1.25, 1.5, 1.62, 1.75, 2, 2.25] : [0, 0.25, 0.5, 0.62, 0.75, 1, 1.25]);
+  horn(c, t + 0.4, big ? [[0, 466, 0.18], [0.24, 466, 0.18], [0.48, 587, 0.5], [1.2, 466, 0.18], [1.44, 587, 0.6]] : [[0, 466, 0.18], [0.24, 466, 0.18], [0.48, 587, 0.45]]);
+  whistle(c, t + 0.7);
+  if (big) whistle(c, t + 1.9);
+}
+
+/** Stumps rattling, then the whole ground goes "ohhh". */
+export function stadiumOut() {
+  const c = ready(); if (!c) return;
+  const t = c.currentTime + 0.02;
+  for (const [dt, f] of [[0, 1400], [0.05, 1100], [0.11, 1650], [0.19, 900]] as const) {
+    tone(c, t + dt, f, 0.07, 0.12, 'triangle', f * 0.8);
+    noise(c, t + dt, 0.03, { type: 'bandpass', freq: f * 1.5, q: 2, gain: 0.07 });
+  }
+  noise(c, t + 0.2, 1.8, { type: 'bandpass', freq: 700, freqEnd: 240, q: 2.2, gain: 0.11, attack: 0.12 });
+  noise(c, t + 0.2, 1.6, { type: 'bandpass', freq: 450, freqEnd: 180, q: 3, gain: 0.07, attack: 0.18 });
+  noise(c, t + 0.25, 1.2, { type: 'bandpass', freq: 1600, freqEnd: 900, q: 1, gain: 0.02, attack: 0.1 });
+}

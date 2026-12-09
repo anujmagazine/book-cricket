@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeBook, seeded } from '../../src/game/flip';
-import { addFlip, chaseOver, newInnings, resultText, simpleFlip, simpleOutcome } from '../../src/game/simple';
+import { addFlip, chaseOver, milestone, newInnings, resultText, simpleFlip, simpleOutcome } from '../../src/game/simple';
 
 describe('simple game rules', () => {
   it('maps digits: 0 out, 1-6 runs, 7-9 flip again', () => {
@@ -57,5 +57,14 @@ describe('simple game rules', () => {
     expect(resultText(5, 4).headline).toBe('You win by 1 run!');
     expect(resultText(5, 9).youWon).toBe(false);
     expect(resultText(7, 7).youWon).toBe(null);
+  });
+
+  it('spots 50s and 100s as they are crossed', () => {
+    expect(milestone(47, 50)).toBe(50);
+    expect(milestone(46, 52)).toBe(50);
+    expect(milestone(50, 53)).toBe(null);
+    expect(milestone(98, 101)).toBe(100);
+    expect(milestone(149, 150)).toBe(150);
+    expect(milestone(10, 15)).toBe(null);
   });
 });
