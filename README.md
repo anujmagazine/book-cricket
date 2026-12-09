@@ -2,6 +2,23 @@
 
 **Play it now:** https://anujmagazine.github.io/book-cricket/
 
+## How the game works (current version)
+
+You against the computer. Flip the book; the **last digit of the page number** is your score:
+
+| Last digit | Result |
+| --- | --- |
+| 1 to 6 | That many runs |
+| 0 | OUT, your turn ends |
+| 7, 8, 9 | No score, flip again |
+
+Keep flipping until you're out. Then the computer bats, and stops as soon as it passes
+your score. Higher score wins.
+
+The fuller version (toss, overs, teams, ink scorebook, tournaments, settings) is still in
+the code but switched off. To bring it back, set `SIMPLE_MODE = false` in
+`src/config.ts`. Everything below "Rules and options" describes that fuller version.
+
 The last-bench game from 90s Indian classrooms, played with a textbook instead of a bat.
 Flip the book open, read the page number, and the last digit is your score.
 

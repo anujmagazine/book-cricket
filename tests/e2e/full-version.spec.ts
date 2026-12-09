@@ -1,4 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SIMPLE_MODE } from '../../src/config';
+
+// These cover the full version (toss, teams, scorebook, tournaments), which is switched off while SIMPLE_MODE is on.
+test.skip(SIMPLE_MODE, 'Full version is switched off (SIMPLE_MODE in src/config.ts)');
 
 const shot = (page: Page, name: string, project: string) => page.screenshot({ path: `shots/${project}-${name}.png` });
 

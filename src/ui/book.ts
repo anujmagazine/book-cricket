@@ -137,6 +137,77 @@ export class BookView {
     await a.finished.catch(() => {});
   }
 
+  /** Show the book already lying open at a spread (no animation). */
+  showOpen(spread: Spread) {
+    if (!this.book) throw new Error('no book');
+    this.clearHighlight();
+    fillPage(this.rightSlot, this.book, spread.right);
+    fillPage(this.leftSlot, this.book, spread.left);
+    this.setEdges(spread.left);
+    this.open = true;
+    this.bk.classList.add('open'); this.bk.classList.remove('closed');
+    this.cover.style.transform = 'perspective(1500px) rotateY(-180deg)';
+  }
+
+  /**
+   * A quick flip for the simple game: the book stays open and three leaves
+   * turn over to the new spread in well under a second.
+   */
+  async turnTo(spread: Spread): Promise<void> {
+    if (!this.book) throw new Error('no book');
+    if (!this.open || reducedMotion()) {
+      if (this.open) await fade(this.el, 0.2, 90);
+      this.showOpen(spread);
+      if (this.open) await fade(this.el, 1, 140);
+      return;
+    }
+    this.busy = true;
+    this.clearHighlight();
+    try {
+      fillPage(this.rightSlot, this.book, spread.right);
+      this.setEdges(spread.left);
+      const odd = (p: number) => Math.max(1, Math.min(this.book!.pages - 1, p)) | 1;
+      const fronts = [odd(spread.left - 31), odd(spread.left - 13), spread.left - 1];
+      this.leaves.innerHTML = '';
+      this.leaves.style.zIndex = '40';
+      const leafEls = fronts.map((front, i) => {
+        const leaf = document.createElement('div');
+        leaf.className = 'leaf';
+        leaf.style.zIndex = String(60 - i);
+        leaf.innerHTML = `<div class="face lf"><div class="pg"></div><i class="shade"></i></div><div class="face lb"><div class="pg"></div><i class="shade"></i></div>`;
+        fillPage(leaf.querySelector('.lf .pg') as HTMLElement, this.book!, front);
+        fillPage(leaf.querySelector('.lb .pg') as HTMLElement, this.book!, front + 1);
+        this.leaves.appendChild(leaf);
+        return leaf;
+      });
+      sfx.riffle(520, 7);
+      const anims: Animation[] = [];
+      leafEls.forEach((leaf, i) => {
+        const last = i === leafEls.length - 1;
+        const dur = last ? 460 : 340;
+        const z0 = 60 - i, z1 = 100 + i;
+        const kf: Keyframe[] = [
+          { transform: 'perspective(1400px) rotateY(0deg)', zIndex: z0, offset: 0, easing: 'cubic-bezier(.4,0,.8,.5)' },
+          { transform: 'perspective(1400px) rotateY(-89deg)', zIndex: z0, offset: 0.5 },
+          { transform: 'perspective(1400px) rotateY(-91deg)', zIndex: z1, offset: 0.51, easing: 'cubic-bezier(.15,.55,.35,1)' },
+        ];
+        if (last) kf.push({ transform: 'perspective(1400px) rotateY(-183deg)', zIndex: z1, offset: 0.85, easing: 'ease-in-out' });
+        kf.push({ transform: 'perspective(1400px) rotateY(-180deg)', zIndex: z1, offset: 1 });
+        const delay = i * 90;
+        anims.push(leaf.animate(kf, { duration: dur, delay, fill: 'both' }));
+        for (const sh of leaf.querySelectorAll<HTMLElement>('.shade')) {
+          sh.animate([{ opacity: 0 }, { opacity: 0.35, offset: 0.5 }, { opacity: 0 }], { duration: dur, delay, fill: 'both' });
+        }
+      });
+      await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+      fillPage(this.leftSlot, this.book, spread.left);
+      this.leaves.innerHTML = '';
+      sfx.thud();
+    } finally {
+      this.busy = false;
+    }
+  }
+
   /**
    * Riffle open to a spread. Many leaves flip past with accelerating then
    * slowing rhythm, the last one overshoots and settles, the book lands.

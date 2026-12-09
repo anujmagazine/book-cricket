@@ -11,6 +11,8 @@ import { createMatch, simulate, type Match } from './game/match';
 import { cryptoRng } from './game/flip';
 import { advance, nextUserFixture, recordResult } from './game/tournament';
 import { homeScreen } from './home';
+import { SIMPLE_MODE } from './config';
+import { simpleGame, simpleHome } from './simple';
 import { playScreen, type NewMatchSetup } from './play';
 import { currentRoute, go, setRenderer, type Route } from './router';
 import { howtoScreen, indexScreen, recordsScreen, resultScreen, settingsScreen, setupScreen } from './screens';
@@ -38,6 +40,15 @@ function render(r: Route) {
   app.innerHTML = '';
   app.className = `route-${r.name}`;
   window.scrollTo(0, 0);
+  if (SIMPLE_MODE) {
+    // Only the focused game is reachable; every other screen goes to the front page.
+    if (r.name === 'game') { app.className = 'route-game'; cleanup = simpleGame(app); }
+    else if (r.name !== 'home') { go({ name: 'home' }, true); return; }
+    else { app.className = 'route-home'; simpleHome(app); }
+    const h1 = app.querySelector('h1');
+    if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    return;
+  }
   switch (r.name) {
     case 'home': homeScreen(app); break;
     case 'index': indexScreen(app); break;

@@ -4,6 +4,7 @@
  */
 export type Route =
   | { name: 'home' }
+  | { name: 'game' }
   | { name: 'index' }
   | { name: 'setup'; mode: 'cpu' | 'hotseat' }
   | { name: 'play'; setup?: unknown; resume?: boolean }
