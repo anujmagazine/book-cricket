@@ -1,5 +1,7 @@
 # Book Cricket
 
+**Play it now:** https://anujmagazine.github.io/book-cricket/
+
 The last-bench game from 90s Indian classrooms, played with a textbook instead of a bat.
 Flip the book open, read the page number, and the last digit is your score.
 
@@ -58,14 +60,28 @@ The app icon is drawn in `public/icons/icon.svg`. After editing it, run
 
 ## Put it on your phone
 
-1. **Quick try (same Wi-Fi):** run `npm run preview` and open the printed Network
-   address in Chrome on the phone. The game works, but browsers only allow offline mode
-   and "Install app" on HTTPS or localhost, so this way needs the PC running.
-2. **Install as an app (offline):** upload the `dist/` folder to any static HTTPS host
-   (GitHub Pages, Netlify, Cloudflare Pages, your own server). There is no server code
-   and paths are relative, so any subfolder works. Open the site once in Chrome on
-   Android, choose **Add to Home screen / Install app**, and it then works with no
-   connection.
+**Option A, from the website (easiest):** open https://anujmagazine.github.io/book-cricket/
+in Chrome on Android, tap **⋮ > Add to Home screen** (or **Install app**). It then opens
+like an app and works with no internet.
+
+**Option B, the APK:** `Book-Cricket.apk` (built from `android/`). Copy it to the phone
+(USB, Google Drive, WhatsApp to yourself), tap it, and allow "Install unknown apps" for
+whichever app you opened it from. The app has no internet permission at all.
+
+To rebuild the APK after changing the game:
+
+```powershell
+npm run build; npx cap sync android; cd android; .\gradlew assembleRelease
+```
+
+The signed file lands in `android/app/build/outputs/apk/release/`. Signing uses
+`android/book-cricket-release.jks` and `android/keystore.properties`, which stay on this
+PC and are not in git. Back them up: future updates must be signed with the same key.
+
+## Publishing
+
+Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`).
 
 ## Rules and options
 
